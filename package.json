@@ -1,0 +1,46 @@
+{
+  "name": "2klxra",
+  "version": "1.6.5",
+  "description": "Animated Windows desktop interface with customizable themes and WebGL backgrounds",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable --x64",
+    "test": "electron tests/controls.js",
+    "postinstall": "node scripts/check-electron.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@electron/packager": "^19.1.1",
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "2klxra",
+  "build": {
+    "appId": "app.2klxra.desktop",
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "src/**/*.js",
+      "styles/**/*.css"
+    ],
+    "win": {
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "2klxra-v7.5.exe"
+    },
+    "directories": {
+      "output": "dist/v7.5"
+    }
+  },
+  "allowScripts": {
+    "electron@39.8.10": true,
+    "electron-winstaller@5.4.0": true
+  }
+}
