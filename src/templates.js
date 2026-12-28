@@ -55,22 +55,7 @@ function windowHeader(text, board) {
     </i>
     <span class="drag-zone" aria-hidden="true"></span>
   `
-  const navigation = board
-    ? '<nav>' +
-      [text.overview, text.products, text.system, text.settings]
-        .map(
-          (s, i) =>
-            '<button aria-current="' +
-            (i === page ? 'page' : 'false') +
-            '" onclick="go(' +
-            i +
-            ')">' +
-            s +
-            '</button>',
-        )
-        .join('') +
-      '</nav>'
-    : ''
+  const navigation = board ? tabBar(text) : ''
   const head = `
     <header>
       ${controls}${navigation}
@@ -195,79 +180,4 @@ function setupView(text, controls) {
         </footer>
       `
   )
-}
-function dashboardView(text) {
-  const links = [text.website, 'Discord', text.docs, 'Telegram']
-    .map(
-      (s, i) =>
-        '<button class="card" onclick="demoNotice()">' +
-        ['◎', '☁', '◫', '➤'][i] +
-        '　' +
-        s +
-        '<b style="float:right">↗</b></button>',
-    )
-    .join('')
-
-  return [
-    `
-          <div class="hero">${logo(174)}</div>
-          <p style="margin-top:14px">
-            ▢　${new Date().toLocaleDateString(codes[lang], {
-              weekday: 'long',
-              month: 'long',
-              day: 'numeric',
-            })}
-          </p>
-          <div class="greeting" style="font-size:30px;margin-top:28px">${greeting()},</div>
-          <h1
-            id="user"
-            style="font-size:46px;margin:4px 0 29px;max-width:500px;overflow:hidden"
-          ></h1>
-          <button class="white" onclick="go(PAGE.PRODUCTS)">${text.viewProducts}　 →</button>
-          <div class="links">
-            <b>${text.links}</b>
-            <div>${links}</div>
-          </div>
-        `,
-    `
-          <div class="hero">${logo(174)}</div>
-          <p>${text.products}</p>
-          <h1 style="margin-top:35px">${text.empty}</h1>
-          <button class="white" onclick="demoNotice()">${text.website} ↗</button>
-        `,
-    `
-          <h1>${text.requirements}</h1>
-          <div class="grid">
-            ${['Windows 10 / 11', 'WebGL 2', 'Canvas 2D', 'Local Storage', 'JavaScript', 'CSS']
-              .map((s) => '<div class="card">' + s + '</div>')
-              .join('')}
-          </div>
-        `,
-    `
-          <h1>${text.settings}</h1>
-          <div style="display:flex;gap:45px">
-            <div>
-              ${text.background}
-              <div class="grid">
-                ${backgroundNames[lang]
-                  .map(
-                    (s, i) =>
-                      '<button class="preview ' +
-                      (bg === i ? 'on' : '') +
-                      '" onclick="save.background=bg=' +
-                      i +
-                      ';render()"><canvas width="248" height="108"></canvas>' +
-                      s +
-                      '</button>',
-                  )
-                  .join('')}
-              </div>
-            </div>
-            <div>
-              ${text.language}
-              <div class="langs card" style="margin-top:18px">${languageButtons()}</div>
-            </div>
-          </div>
-        `,
-  ][page]
 }

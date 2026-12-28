@@ -159,10 +159,6 @@ body:has(#studio) :is(#pointer, .particle) {
 .greeting {
   color: #ccc;
 }
-nav [aria-current='page'] {
-  background: #ffffff18;
-  color: white;
-}
 #box.light {
   color: #182338;
   background: #f4f7fd;
@@ -217,7 +213,7 @@ nav [aria-current='page'] {
 #box.light .preview.on canvas {
   outline-color: #4861cc;
 }
-#box.light :is(.start, .white, nav [aria-current='page']) {
+#box.light :is(.start, .white) {
   background: #253869;
   color: white;
   box-shadow: 0 3px 8px #1934701f;

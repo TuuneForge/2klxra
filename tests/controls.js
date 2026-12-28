@@ -30,6 +30,17 @@ function verifyControls() {
       lang = localeFor(i)
       for (let p = -3; p <= 3; p++) {
         go(p)
+        if (p >= 0) {
+          const marker = $('.tab-marker').getBoundingClientRect()
+          const tab = document.querySelectorAll('nav button')[p]
+          const target = tab.getBoundingClientRect()
+          if (
+            tab.getAttribute('aria-current') !== 'page' ||
+            Math.abs(marker.left - target.left) > 1 ||
+            Math.abs(marker.width - target.width) > 1
+          )
+            throw Error(`Tab alignment: theme=${bright} language=${i} page=${p}`)
+        }
         test('#close-window')
         test('#min-window')
         for (const button of document.querySelectorAll('.window-controls button')) {
@@ -85,6 +96,22 @@ app.once('browser-window-created', (_, win) => {
       const checks = await run(`(${verifyControls.toString()})()`)
       console.log('Hit-test points:', checks)
       await wait(800)
+      assert.ok(
+        await run(`(() => {
+        const marker = $('.tab-marker')
+        const start = marker.getBoundingClientRect().left
+        const lastTab = document.querySelectorAll('nav button')[3]
+        lastTab.click()
+        const end = lastTab.getBoundingClientRect().left
+        const slide = marker.getAnimations().find(a => a.transitionProperty === 'transform')
+        if (!slide || !$('.panel').getAnimations().length) return false
+        slide.currentTime = slide.effect.getTiming().duration / 2
+        const middle = marker.getBoundingClientRect().left
+        lastTab.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+        return start < middle && middle < end && page === 0 && marker === $('.tab-marker')
+      })()`),
+        'Animated navigation and arrow keys',
+      )
       const [x, y, m] = await run(`(${getButtonBounds.toString()})()`)
       click(m - 1, y + 16)
       await wait(100)

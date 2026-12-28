@@ -105,6 +105,17 @@ function theme() {
   })
 }
 function go(i) {
+  const current = $('.board')
+  if (
+    current &&
+    i >= PAGE.OVERVIEW &&
+    current.dataset.selection === String(selection) &&
+    box.classList.contains('light') === light &&
+    !$('#studio')
+  ) {
+    if (page !== i) switchPanel(i)
+    return
+  }
   box.classList.toggle('expanding', page < PAGE.OVERVIEW && i >= 0)
   page = i
   start = performance.now()
@@ -128,7 +139,7 @@ function render() {
   const { controls, head } = windowHeader(text, board)
   let html
   if (login) html = head + loginView(text)
-  else if (board) html = head + dashboardView(text)
+  else if (board) html = head + '<article class="panel"></article>'
   else html = setupView(text, controls)
   ui.innerHTML =
     '<section class="' + (board ? 'board' : login ? '' : 'check') + '">' + html + '</section>'
@@ -139,30 +150,10 @@ function render() {
     if (lang === HEBREW) $('section').classList.add('flag')
   }
   if (page === PAGE.USERNAME) $('#name').value = user || save.localName || ''
-  if (page === PAGE.OVERVIEW) {
-    const name = $('#user')
-    name.textContent = user
-    name.title = user
-    name.dir = 'auto'
-    name.style.maxWidth = '525px'
-    for (let size = 46; size > 14 && name.scrollWidth > name.clientWidth; ) {
-      size = Math.max(14, Math.floor((size * name.clientWidth) / name.scrollWidth))
-      name.style.fontSize = size + 'px'
-    }
-    name.style.textOverflow = 'ellipsis'
+  if (board) {
+    $('.board').dataset.selection = selection
+    mountDashboard()
   }
-  if (page === PAGE.SETTINGS)
-    document.querySelectorAll('.preview canvas').forEach((el, i) => {
-      const id = (lang === HEBREW ? 'blue' : 'white') + i
-      if (!previewCache.has(id)) {
-        const img = document.createElement('canvas')
-        img.width = el.width
-        img.height = el.height
-        draw(img, 1.1, i, true)
-        previewCache.set(id, img)
-      }
-      el.getContext('2d').drawImage(previewCache.get(id), 0, 0)
-    })
   if ($('form'))
     $('form').onsubmit = (e) => {
       e.preventDefault()

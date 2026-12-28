@@ -43,6 +43,14 @@ Sağ üstteki güneş veya ay düğmesiyle görünümü değiştirin. Yeni renkl
 
 ![Koyu temadan açık temaya geçiş](docs/theme.png)
 
+### Menü geçişleri
+
+Üst menüde bir sekmeyi seçin veya menü odaktayken **←** ve **→** tuşlarını kullanın. Seçim göstergesi yeni sekmeye kayar. Arka plan kesintisiz çalışırken sayfa içeriği geçiş yönüne göre sağdan veya soldan gelir.
+
+| Ürünler | Sistem | Ayarlar |
+| --- | --- | --- |
+| ![Ürün listesi boşken](docs/products.png) | ![Ekran ve çizim bilgileri](docs/system.png) | ![Arka plan ve dil seçimi](docs/settings.png) |
+
 ### Kişiselleştirme
 
 ![Açık temada profil, renk paleti ve kare hızı ayarları](docs/studio.png)
@@ -61,6 +69,7 @@ Varsayılan hedef **144 FPS**. 60, 120, 144, 165 ve 240 FPS arasından seçim ya
 | --- | --- |
 | `main.js`, `preload.js` | Pencere yönetimi ve Electron işlemleri arasındaki iletişim |
 | `src/views.js`, `src/templates.js` | Ekran durumu, form davranışları ve arayüz şablonları |
+| `src/dashboard.js`, `styles/dashboard.css` | Sekme geçişleri ve ana menü sayfaları |
 | `src/locales.js` | Çeviri metinleri ve dil seçenekleri |
 | `src/webgl.js`, `src/canvas.js`, `src/backgrounds.js` | GPU çizimi, kare zamanlaması ve Canvas yedeği |
 | `src/transitions.js`, `src/motion.js` | Masaüstü geçişleri ve pencere hareketi |
