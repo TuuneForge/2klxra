@@ -111,7 +111,7 @@ function openStudio() {
           <circle cx="15.5" cy="17" r="2.5" />
         </svg>
         <strong>${text.personalize}</strong>
-        <button id="dismiss" title="${text.close}">×</button>
+        <button id="dismiss" title="${text.close}" aria-label="${text.close}">${closeIcon}</button>
       </div>
       <div class="columns">
         <div class="profile">

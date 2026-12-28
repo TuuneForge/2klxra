@@ -780,67 +780,86 @@ nav [aria-current='page'] {
   display: none;
 }
 #box .window-controls {
+  --rail: #161719cc;
+  --edge: #ffffff20;
+  --icon: #e5e7ed;
+  --hover: #ffffff20;
+  position: relative;
   height: 40px;
-  gap: 4px;
+  gap: 2px;
   justify-self: start;
+  margin-left: 4px;
   font-style: normal;
+}
+#box.light .window-controls,
+#box .flag .window-controls {
+  --rail: #ffffffda;
+  --edge: #22346629;
+  --icon: #28395c;
+  --hover: #244db415;
+}
+#box .red .window-controls {
+  --rail: #53001275;
+  --edge: #ffffff38;
+  --icon: white;
+  --hover: #ffffff25;
+}
+.window-controls::before,
+.window-controls::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.window-controls::before {
+  inset: 2px 0;
+  border-radius: 20px;
+  background: var(--rail);
+  border: 1px solid var(--edge);
+  box-shadow: 0 2px 6px #0000000a;
+}
+.window-controls::after {
+  width: 1px;
+  height: 14px;
+  left: 50%;
+  background: var(--edge);
 }
 #box .window-controls button {
   width: 38px;
   height: 38px;
-  color: #eff2fc;
+  color: var(--icon);
   cursor: pointer;
+  transition: color 140ms;
 }
-#box .window-controls button:before {
-  inset: 2px;
-  border-radius: 10px;
-  background: #ffffff14;
-  border: 1px solid #ffffff18;
+#box .window-controls button:before,
+#box #dismiss:before {
+  inset: 4px;
+  border-radius: 50%;
 }
-#box .window-controls svg {
-  width: 20px;
-  height: 20px;
+#box .window-controls svg,
+#box #dismiss svg {
+  width: 18px;
+  height: 18px;
   pointer-events: none;
   position: relative;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.9;
+  stroke-width: 1.8;
   stroke-linecap: round;
+  transition: transform 120ms;
 }
-#box.light .window-controls button,
-#box .flag .window-controls button {
-  color: #213355;
-}
-#box.light .window-controls button:before,
-#box .flag .window-controls button:before {
-  background: #18295710;
-  border-color: #18295720;
-}
-#box .red .window-controls button {
+#box :is(#close-window, #dismiss):is(:hover, :focus-visible) {
   color: white;
 }
-#box .red .window-controls button:before {
-  background: #52000a4a;
-  border-color: #ffffff40;
-}
-#box #close-window:is(:hover, :focus-visible) {
-  color: white;
-}
-#box #close-window:is(:hover, :focus-visible):before {
+#box :is(#close-window, #dismiss):is(:hover, :focus-visible):before {
   opacity: 1;
-  background: #cd3346;
-  border-color: transparent;
-}
-#box #min-window:is(:hover, :focus-visible) {
-  color: #281800;
+  background: #d63850;
 }
 #box #min-window:is(:hover, :focus-visible):before {
-  opacity: 1;
-  background: #ffbf47;
-  border-color: transparent;
+  background: var(--hover);
 }
-#box .window-controls button:active svg {
-  transform: scale(0.88);
+#box .window-controls button:active svg,
+#box #dismiss:active svg {
+  transform: scale(0.87);
 }
 #box header button:focus-visible {
   outline: 2px solid #779aff;
@@ -858,9 +877,7 @@ nav [aria-current='page'] {
 #box #dismiss {
   margin-left: auto;
 }
-#box #dismiss:before {
-  inset: 1px;
-}
+
 #box:has(#studio) header {
   pointer-events: none;
 }

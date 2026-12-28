@@ -1,3 +1,5 @@
+const closeIcon = `<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5 15 15M15 5 5 15" /></svg>`
+
 function languageButtons() {
   return [0, 1, 2, 3, TURKISH_THEME, HEBREW]
     .map(
@@ -23,7 +25,7 @@ function windowHeader(text, board) {
         aria-label="${closeText}"
         onclick="desktop('close')"
       >
-        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5 15 15M15 5 5 15" /></svg>
+        ${closeIcon}
       </button>
       <button
         type="button"
