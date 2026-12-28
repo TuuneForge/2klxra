@@ -1,0 +1,869 @@
+#box header > div {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.account,
+#portrait {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #ffffff12;
+  border: 1px solid #ffffff35;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0;
+}
+.account {
+  width: 25px;
+  height: 25px;
+}
+.account img,
+#portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#toast {
+  position: absolute;
+  z-index: 49;
+  bottom: 12px;
+  left: 50%;
+  translate: -50%;
+  pointer-events: none;
+  background: #14161b;
+  color: #fafafa;
+  border: 1px solid #ffffff24;
+  padding: 10px 16px;
+  border-radius: 11px;
+  box-shadow: 0 5px 26px #0004;
+  white-space: pre;
+  animation: appear 0.25s both;
+  font-size: 12px;
+}
+#toast.ok {
+  border-left: 3px solid #5de2af;
+}
+#toast.update {
+  border-left: 3px solid #87baff;
+}
+#toast.error {
+  border-left: 3px solid #ff686e;
+}
+#box.glass {
+  background: #1011168c;
+  border: 1px solid #ffffff30;
+}
+#box.glass > canvas {
+  opacity: 0.65;
+}
+.glass :is(nav, .card, .row, aside) {
+  background: #17181da8;
+  backdrop-filter: blur(14px);
+  border-color: #ffffff38;
+}
+#cinema.turkey > svg {
+  filter: drop-shadow(0 2px 8px #bd001890);
+}
+body:has(#cinema) main.fabric {
+  visibility: visible !important;
+  background: #bc0015;
+  width: 750px !important;
+  height: 500px !important;
+  filter: none !important;
+}
+main.fabric #ui,
+main.fabric #toast,
+main.fabric #fps {
+  visibility: hidden !important;
+}
+#box.fabric canvas {
+  opacity: 1 !important;
+  filter: none !important;
+}
+.turkish .red {
+  background: linear-gradient(90deg, #37000930, #27000385 50%, #37000930);
+}
+.red form {
+  background: #23000991;
+  border: 1px solid #ffffff26;
+  border-radius: 20px;
+  padding: 16px 24px;
+  width: 360px;
+  margin-top: 50px;
+  backdrop-filter: blur(11px);
+  box-shadow: 0 10px 26px #49000638;
+}
+.red h2 {
+  margin-top: 10px;
+}
+.red label,
+.red p,
+.red footer {
+  color: #fff;
+}
+.red .row {
+  background: #23000ac9;
+}
+.red .start {
+  background: #a40018;
+}
+
+#box.hebrew:has(#studio) * {
+  cursor: auto !important;
+}
+#box.hebrew:has(#studio) button {
+  cursor: pointer !important;
+}
+body:has(#studio) :is(#pointer, .particle) {
+  display: none;
+}
+
+#box .account:hover {
+  border-color: var(--accent);
+}
+#box .preview.on canvas {
+  outline-color: var(--accent);
+}
+#box nav button:hover {
+  color: var(--accent);
+}
+#box .sheet {
+  max-height: 96%;
+  overflow: auto;
+}
+@keyframes slideNotice {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 9px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+#toast {
+  animation-name: slideNotice;
+  will-change: opacity, transform;
+}
+#box.moving {
+  filter: url(#motion);
+  transition: none;
+}
+#box:not(.moving) {
+  transition:
+    width 0.55s,
+    height 0.55s;
+}
+.greeting {
+  color: #ccc;
+}
+nav [aria-current='page'] {
+  background: #ffffff18;
+  color: white;
+}
+#box.light {
+  color: #182338;
+  background: #f4f7fd;
+  --action: #324ac2;
+  color-scheme: light;
+}
+#box.light.checking {
+  background: radial-gradient(ellipse at 50% 30%, #e3eaff, #f9fbff 75%);
+}
+#box.light.glass {
+  background: #f7f9ffbd;
+  border-color: #ffffffac;
+}
+#box.light:not(.turkish:has(.red), .hebrew:has(.flag)) > canvas:first-child {
+  filter: invert(1) sepia(0.2) hue-rotate(190deg);
+  opacity: 0.68;
+}
+.light :is(p, label, footer, .greeting, nav button) {
+  color: #475671;
+}
+.light :is(input, .row, .account) {
+  color: #1c2a46;
+}
+.light input::placeholder {
+  color: #66748e;
+}
+.light :is(.row, .card, aside, nav, .account) {
+  background: #ffffffeb;
+  border-color: #d8dfed;
+  box-shadow: 0 3px 12px #22366309;
+}
+.light :is(.row, .card, aside, nav) {
+  border: 1px solid #d8dfed;
+}
+.light .row:focus-within {
+  border-color: #7187eb;
+  box-shadow: 0 0 0 3px #6c83df24;
+}
+.light input[type='checkbox'] {
+  color-scheme: light;
+  accent-color: #3b55cb;
+}
+
+.light button:hover,
+.light .on {
+  background: #e3eafe;
+  color: #243ba2;
+}
+.light .preview.on {
+  background: transparent;
+}
+#box.light .preview.on canvas {
+  outline-color: #4861cc;
+}
+#box.light :is(.start, .white, nav [aria-current='page']) {
+  background: #253869;
+  color: white;
+  box-shadow: 0 3px 8px #1934701f;
+}
+#box.light :is(.start, .white):hover {
+  background: #344e97;
+}
+#box.light nav button:hover {
+  color: #233a9e;
+  background: #e5eaff;
+}
+.light .hero {
+  color: #40569f;
+}
+#box.light .flag .row {
+  color: #1b284a;
+  background: #fffffff0;
+}
+.light .flag footer aside,
+.light .red footer aside {
+  color: #192849;
+}
+.light .red {
+  background: linear-gradient(90deg, #53071410, #46041140);
+}
+.light .red form {
+  background: #fff9faf5;
+  border-color: #fff9;
+  box-shadow: 0 10px 36px #54020f33;
+}
+.light .red form > svg {
+  filter: drop-shadow(0 1px 2px #b0082d88);
+}
+.light .red :is(label, p) {
+  color: #703541;
+}
+.light .red :is(footer, header) {
+  color: white;
+}
+
+#box.light .red .start {
+  background: #bd1530;
+}
+#box.light .red .row {
+  color: #652232;
+  background: white;
+  border-color: #edd0d5;
+}
+#box.light.glass :is(nav, .card, aside) {
+  background: #ffffffbc;
+}
+#studio {
+  --surface: #171920;
+  --group: #20232c;
+  --muted: #afb6ca;
+  --line: #ffffff15;
+  --field: #101219;
+  --tone: #a9b6ff;
+  --primary: #e7ebff;
+  --buttonText: #1f2c53;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: #090d1c99;
+  animation: slideNotice 0.18s both;
+}
+.light #studio {
+  --surface: #fff;
+  --group: #f4f6fc;
+  --muted: #53617b;
+  --line: #dfe5f0;
+  --field: #fff;
+  --tone: #465acb;
+  --primary: #344ac1;
+  --buttonText: white;
+  background: #35425d47;
+  color: #19243b;
+}
+#box:has(#studio) header {
+  -webkit-app-region: no-drag;
+}
+.sheet {
+  width: 674px;
+  max-width: 96%;
+  padding: 0 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  box-shadow: 0 14px 48px #0003;
+}
+.bar,
+.actions,
+.heading,
+.palette,
+.rates,
+.toggles,
+.toggles label,
+.photoActions {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 58px;
+  gap: 11px;
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+.bar svg {
+  color: var(--tone);
+}
+.sheet button {
+  background: transparent;
+  color: inherit;
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 17px;
+}
+.sheet button:hover {
+  background: var(--line);
+  color: var(--tone);
+}
+.sheet :focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+#dismiss {
+  margin-left: auto;
+  font-size: 22px;
+  padding: 6px 9px;
+  color: var(--muted);
+}
+#dismiss:focus:not(:focus-visible) {
+  outline: none;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 221px 1fr;
+  gap: 24px;
+}
+.profile {
+  background: var(--group);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+}
+.cover {
+  height: 74px;
+  position: relative;
+  text-align: left;
+  background: linear-gradient(
+    114deg,
+    #253267,
+    color-mix(in srgb, var(--accent) 38%, #4559b5),
+    #748af4
+  );
+  color: white;
+}
+.cover svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.cover b {
+  position: relative;
+  display: block;
+  padding: 11px 14px;
+  font-size: 12px;
+}
+#portrait {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  margin: -36px auto 5px;
+  border: 4px solid var(--group);
+  background: var(--primary);
+  color: var(--buttonText);
+  font-size: 26px;
+}
+.photoActions {
+  justify-content: center;
+  gap: 4px;
+}
+#pick,
+#remove {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 5px 11px;
+}
+#remove {
+  font-size: 18px;
+  padding: 5px 8px;
+}
+#remove:hover {
+  color: #ed5573;
+}
+.sheet label {
+  font-size: 12px;
+  margin: 0;
+  color: inherit;
+}
+.profile label {
+  display: block;
+  margin: 14px 15px 0;
+  color: var(--muted);
+}
+#nickname {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: 9px 10px;
+  border-radius: 9px;
+  color: inherit;
+  font-size: 13px;
+}
+#nickname:focus {
+  outline: 1px solid var(--tone);
+  color: inherit;
+}
+.profile small {
+  display: block;
+  margin: 13px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+#joined {
+  display: block;
+  margin-top: 3px;
+}
+.controls {
+  min-width: 0;
+  padding: 2px 2px 0 0;
+}
+.heading,
+.palette,
+.toggles {
+  justify-content: space-between;
+}
+.heading {
+  font-size: 15px;
+}
+#hex {
+  font:
+    12px Consolas,
+    monospace;
+  color: var(--muted);
+}
+.palette {
+  margin: 13px 3px 12px;
+}
+.palette button,
+.custom {
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  padding: 0;
+  border: 1px solid #34386926;
+}
+.palette [aria-pressed='true'] {
+  outline: 2px solid var(--tone);
+  outline-offset: 3px;
+}
+.custom {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--group);
+  outline: 1px dashed var(--muted);
+  outline-offset: 2px;
+}
+#color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.controls > label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 92px 1fr 42px;
+  gap: 10px;
+  height: 36px;
+}
+.controls output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.controls input[type='range'] {
+  appearance: none;
+  cursor: pointer;
+  width: 100%;
+  height: 5px;
+  margin: 0;
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--tone) var(--fill), var(--line) var(--fill));
+}
+.controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--tone);
+  box-shadow: 0 1px 4px #0002;
+}
+.controls label:has(:disabled) {
+  opacity: 0.45;
+}
+.toggles {
+  height: 51px;
+  border-top: 1px solid var(--line);
+  margin-top: 7px;
+}
+.toggles label {
+  cursor: pointer;
+  gap: 9px;
+}
+.toggles input[type='checkbox'] {
+  appearance: none;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  border-radius: 12px;
+  background: #858ca26b;
+  padding: 3px;
+  margin: 0;
+}
+.toggles input:before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.15s;
+}
+.toggles input:checked {
+  background: #6375e6;
+}
+.toggles input:checked:before {
+  transform: translateX(14px);
+}
+.rates {
+  gap: 3px;
+  padding: 4px;
+  background: var(--group);
+  border-radius: 11px;
+}
+.rates b {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 12px;
+}
+.rates button {
+  flex: 1;
+  padding: 6px 0;
+}
+.sheet .selected,
+#commit {
+  background: var(--primary);
+  color: var(--buttonText);
+  font-weight: 600;
+}
+.actions {
+  height: 66px;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+#reset {
+  margin-right: auto;
+  color: var(--muted);
+}
+#replay {
+  background: var(--group);
+}
+#commit {
+  padding: 10px 25px;
+}
+#commit:hover {
+  opacity: 0.87;
+}
+@media (max-width: 700px) {
+  .sheet {
+    padding: 0 14px;
+  }
+}
+#box.checking .columns {
+  grid-template-columns: 164px 1fr;
+  gap: 12px;
+}
+#box.checking .controls > label {
+  grid-template-columns: 68px 1fr 36px;
+}
+#box.checking .actions {
+  height: 51px;
+  margin-top: 10px;
+}
+#box.checking .bar {
+  height: 48px;
+}
+#studio {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.sheet {
+  min-width: 0;
+}
+.cover {
+  overflow: hidden;
+}
+#box.checking .sheet {
+  padding-inline: 13px;
+}
+#box.checking .controls > label {
+  gap: 5px;
+}
+#box.checking .rates b {
+  margin: 0 6px;
+}
+#box.checking .toggles label {
+  gap: 4px;
+  font-size: 11px;
+}
+#box.checking .toggles input[type='checkbox'] {
+  width: 29px;
+}
+#box.checking .toggles input:checked:before {
+  transform: translateX(11px);
+}
+#box.checking .profile label {
+  margin-inline: 10px;
+}
+.light .red form > svg g {
+  fill: #bf1333;
+}
+.light .red form > svg {
+  filter: none;
+}
+.light .preview canvas {
+  filter: invert(1) sepia(0.15) hue-rotate(185deg);
+  border: 1px solid #262016;
+}
+#box.light .preview.on canvas {
+  outline: none;
+}
+.light .preview.on {
+  position: relative;
+}
+.light .preview.on:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 108px;
+  border-radius: 14px;
+  outline: 2px solid #4861cc;
+  z-index: 1;
+}
+.light #toast {
+  color: #1e2b45;
+  background: #fff;
+  border-block-color: #dce2ef;
+  border-right-color: #dce2ef;
+  box-shadow: 0 5px 20px #16245d25;
+}
+
+/* Keep the full hit targets rectangular and outside the native drag region. */
+#box header {
+  left: 8px;
+  right: 12px;
+  height: 40px;
+  top: 2px;
+}
+#box .board header {
+  top: 15px;
+  height: 46px;
+}
+#box .window-controls,
+#box header > div {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  -webkit-app-region: no-drag;
+}
+#box header > div button,
+#box .window-controls button,
+#box #dismiss {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  scale: 1;
+  transition: none;
+  -webkit-app-region: no-drag;
+}
+#box header > div button:before,
+#box .window-controls button:before,
+#dismiss:before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 9px;
+  pointer-events: none;
+  transition: background 0.12s;
+}
+#box header > div button:hover:before,
+#dismiss:hover:before {
+  background: currentColor;
+  opacity: 0.11;
+}
+/* Dragging is confined to empty space. Buttons never sit on a drag surface. */
+#box header {
+  display: grid;
+  grid-template-columns: 104px 1fr auto 1fr 104px;
+  left: 8px;
+  right: 8px;
+}
+#box header > div {
+  grid-column: 5;
+  justify-self: end;
+}
+#box header nav {
+  position: static;
+  translate: none;
+  max-width: none;
+  grid-column: 3;
+}
+#box header .drag-zone {
+  height: 100%;
+  -webkit-app-region: drag;
+}
+#box header .drag-zone:first-of-type {
+  grid-column: 2;
+}
+#box header .drag-zone:last-of-type {
+  grid-column: 4;
+}
+#box .check header .drag-zone {
+  grid-column: 2/-1;
+}
+#box:has(#studio) .drag-zone {
+  display: none;
+}
+#box .window-controls {
+  height: 40px;
+  gap: 4px;
+  justify-self: start;
+  font-style: normal;
+}
+#box .window-controls button {
+  width: 38px;
+  height: 38px;
+  color: #eff2fc;
+  cursor: pointer;
+}
+#box .window-controls button:before {
+  inset: 2px;
+  border-radius: 10px;
+  background: #ffffff14;
+  border: 1px solid #ffffff18;
+}
+#box .window-controls svg {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  position: relative;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+#box.light .window-controls button,
+#box .flag .window-controls button {
+  color: #213355;
+}
+#box.light .window-controls button:before,
+#box .flag .window-controls button:before {
+  background: #18295710;
+  border-color: #18295720;
+}
+#box .red .window-controls button {
+  color: white;
+}
+#box .red .window-controls button:before {
+  background: #52000a4a;
+  border-color: #ffffff40;
+}
+#box #close-window:is(:hover, :focus-visible) {
+  color: white;
+}
+#box #close-window:is(:hover, :focus-visible):before {
+  opacity: 1;
+  background: #cd3346;
+  border-color: transparent;
+}
+#box #min-window:is(:hover, :focus-visible) {
+  color: #281800;
+}
+#box #min-window:is(:hover, :focus-visible):before {
+  opacity: 1;
+  background: #ffbf47;
+  border-color: transparent;
+}
+#box .window-controls button:active svg {
+  transform: scale(0.88);
+}
+#box header button:focus-visible {
+  outline: 2px solid #779aff;
+  outline-offset: -2px;
+}
+#box header > div .account {
+  border-radius: 0;
+  color: inherit;
+}
+#box header > div .account img {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+}
+#box #dismiss {
+  margin-left: auto;
+}
+#box #dismiss:before {
+  inset: 1px;
+}
+#box:has(#studio) header {
+  pointer-events: none;
+}
+#box.hebrew .window-controls button {
+  cursor: pointer !important;
+}
