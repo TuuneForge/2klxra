@@ -8,6 +8,22 @@ function languageButtons() {
     )
     .join('')
 }
+const themeIcon = `
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>
+  </svg>`
+const signOutIcon = `<svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/>
+</svg>`
+const settingsIcon = `<svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M3 7h4m6 0h8M3 17h8m6 0h4"/>
+  <circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/>
+</svg>`
+
 function windowHeader(text, board) {
   const [closeText, minText, themeText] = [
     ['Close', 'Minimize', 'Switch theme'],
@@ -60,10 +76,10 @@ function windowHeader(text, board) {
       ${controls}${navigation}
       <span class="drag-zone" aria-hidden="true"></span>
       <div>
-        <button type="button" title="${themeText}" aria-label="${themeText}" onclick="theme()">
-          ◑
+        <button type="button" id="theme-toggle" aria-pressed="${light}" title="${themeText}" aria-label="${themeText}" onclick="theme()">
+          ${themeIcon}
         </button>
-        ${board ? '<button title="' + text.signOut + '" onclick="go(PAGE.LOGIN)">↪</button>' : ''}
+        ${board ? '<button title="' + text.signOut + '" onclick="go(PAGE.LOGIN)">' + signOutIcon + '</button>' : ''}
       </div>
     </header>
   `

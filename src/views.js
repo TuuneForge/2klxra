@@ -70,10 +70,39 @@ function language(i) {
   render()
   if (play) intro()
 }
+let requestedLight = light
+let themeTransition
 function theme() {
-  light = !light
-  save.light = +light
-  box.classList.toggle('light', light)
+  const toggle = $('#theme-toggle')
+  if (!toggle || $('#cinema')) return
+  themeTransition?.skipTransition()
+  requestedLight = !requestedLight
+  const applyTheme = () => {
+    light = requestedLight
+    save.light = +light
+    box.classList.toggle('light', light)
+    $('#theme-toggle')?.setAttribute('aria-pressed', String(light))
+    paint(performance.now())
+  }
+  if (!document.startViewTransition) {
+    applyTheme()
+    return
+  }
+  const bounds = toggle.getBoundingClientRect()
+  const x = bounds.left + bounds.width / 2
+  const y = bounds.top + bounds.height / 2
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  const root = document.documentElement
+  root.style.setProperty('--reveal-origin', x + 'px ' + y + 'px')
+  root.style.setProperty('--reveal-size', Math.ceil(radius) + 'px')
+  root.classList.add('switching-theme')
+  const transition = document.startViewTransition(applyTheme)
+  themeTransition = transition
+  transition.finished.finally(() => {
+    if (themeTransition !== transition) return
+    themeTransition = null
+    root.classList.remove('switching-theme')
+  })
 }
 function go(i) {
   box.classList.toggle('expanding', page < PAGE.OVERVIEW && i >= 0)
@@ -83,6 +112,7 @@ function go(i) {
   render()
 }
 function render() {
+  themeTransition?.skipTransition()
   const text = words[lang],
     board = page >= PAGE.OVERVIEW,
     login = page === PAGE.LOGIN

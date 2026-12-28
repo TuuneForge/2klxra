@@ -118,9 +118,13 @@ window.addEventListener('keydown', (event) => {
   sampleStart = performance.now()
 })
 window.addEventListener('2klxra-pause', () => (paused = true))
-window.addEventListener('2klxra-resume', () => {
+function resumeAnimation() {
   paused = false
   nextFrame = 0
+}
+window.addEventListener('2klxra-resume', resumeAnimation)
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) resumeAnimation()
 })
 const previewCache = new Map()
 const backdrop = $('canvas')

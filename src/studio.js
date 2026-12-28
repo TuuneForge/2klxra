@@ -74,7 +74,11 @@ function decorate() {
   b.className = 'account'
   b.title = labels[lang].personalize + ' · F2'
   b.onclick = openStudio
-  avatar(b, save.portrait, user || save.localName || '⚙')
+  b.setAttribute('aria-label', b.title)
+  if (save.portrait || user || save.localName) {
+    b.classList.add('has-profile')
+    avatar(b, save.portrait, user || save.localName)
+  } else b.innerHTML = settingsIcon
   group.prepend(b)
   if (page === PAGE.LOGIN && selection === TURKISH_THEME) $('section').classList.add('red')
 }

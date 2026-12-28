@@ -37,6 +37,12 @@ npm.cmd start
 
 Sağ alttaki dil menüsünden veya **Ayarlar → Dil** bölümünden seçim yapabilirsiniz. İngilizce, Türkçe, Rusça, İspanyolca ve İbranice desteklenir. Türkish ve İbranice seçenekleri özel masaüstü geçişleri içerir.
 
+### Açık ve koyu görünüm
+
+Sağ üstteki güneş veya ay düğmesiyle görünümü değiştirin. Yeni renkler düğmeden başlayarak pencereye yayılır. Sol üstteki iki nokta temanın renklerini kullanır. Üzerlerine geldiğinizde kapatma ve küçültme simgeleri belirir.
+
+![Koyu temadan açık temaya geçiş](docs/theme.png)
+
 ### Kişiselleştirme
 
 ![Açık temada profil, renk paleti ve kare hızı ayarları](docs/studio.png)

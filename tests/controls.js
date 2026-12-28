@@ -97,8 +97,17 @@ app.once('browser-window-created', (_, win) => {
       const restored = once(win, 'restore')
       win.restore()
       await restored
-      await wait(350)
-      assert.ok(await run('!paused'))
+      const deadline = Date.now() + 3000
+      while (Date.now() < deadline && !(await run('!paused && !document.hidden'))) {
+        await wait(50)
+      }
+      assert.ok(await run('!paused && !document.hidden'))
+      await run("document.querySelector('#theme-toggle').click()")
+      await wait(750)
+      assert.ok(await run("light && box.classList.contains('light') && save.light === '1'"))
+      await run('theme(); theme(); theme()')
+      await wait(750)
+      assert.ok(await run("!light && !themeTransition && save.light === '0'"))
       await run('language(5)')
       await wait(5200)
       assert.ok(await run("turkishFilm && box.classList.contains('fabric')"))
